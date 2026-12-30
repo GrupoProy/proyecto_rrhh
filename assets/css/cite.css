@@ -1,0 +1,131 @@
+/* ============================================
+   ESTILOS ESPECÍFICOS PARA CITES
+   ============================================ */
+
+/* ===== TABLA DE CITES ===== */
+.table-cites {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-cites thead th {
+    background: linear-gradient(135deg, #6B0000, #8B0000);
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.table-cites tbody td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: middle;
+}
+
+.table-cites tbody tr:hover {
+    background: rgba(139, 0, 0, 0.04);
+}
+
+/* ===== ESTADOS DE FILAS ===== */
+.fila-pendiente {
+    background: #fffdf3 !important;
+    border-left: 4px solid #ffc107;
+}
+
+.fila-anulado {
+    background: #f8f9fa !important;
+    opacity: 0.6;
+}
+
+.fila-anulado td {
+    text-decoration: line-through;
+    color: #999;
+}
+/* ============================================
+   TABLA DE CITES - HEADER FIJO Y COMPACTO
+   ============================================ */
+
+/* Contenedor con scroll interno */
+.table-container-cites {
+    max-height: calc(100vh - 280px);
+    overflow-y: auto;
+    overflow-x: auto;
+    position: relative;
+    border-radius: 8px;
+}
+
+/* Header FIJO (sticky) */
+.table-cites thead th {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(135deg, #0D1B4A, #1A2A6C) !important; /* Azul marino */
+    color: white !important;
+    font-size: 11px !important;
+    font-weight: 600;
+    padding: 10px 12px;
+    text-align: left;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    border-bottom: 2px solid #C9A84C; /* Dorado */
+}
+
+/* Los enlaces de ordenamiento ↑↓ no se salgan */
+.table-cites thead th .btn-sort {
+    display: inline-block;
+    font-size: 10px;
+    margin-left: 3px;
+    opacity: 0.6;
+    text-decoration: none;
+    color: white;
+}
+
+.table-cites thead th .btn-sort:hover {
+    opacity: 1;
+    color: #C9A84C;
+}
+
+/* Celdas del cuerpo */
+.table-cites tbody td {
+    padding: 8px 12px;
+    font-size: 10px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f0ece7;
+}
+
+/* Ancho máximo para evitar que se rompa el layout */
+.table-cites {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* Distribuir columnas de forma uniforme */
+.table-cites th:nth-child(1), .table-cites td:nth-child(1) { width: 60px; }   /* N° CITE */
+.table-cites th:nth-child(2), .table-cites td:nth-child(2) { width: 90px; }   /* Fecha */
+.table-cites th:nth-child(3), .table-cites td:nth-child(3) { width: 180px; }  /* Destinatario */
+.table-cites th:nth-child(4), .table-cites td:nth-child(4) { width: 100px; }  /* Cargo */
+.table-cites th:nth-child(5), .table-cites td:nth-child(5) { width: 300px; }  /* Referencia */
+.table-cites th:nth-child(6), .table-cites td:nth-child(6) { width: 120px; }  /* Elaborado por */
+.table-cites th:nth-child(7), .table-cites td:nth-child(7) { width: 70px; }   /* Firmado */
+.table-cites th:nth-child(8), .table-cites td:nth-child(8) { width: 70px; }   /* Archivado */
+.table-cites th:nth-child(9), .table-cites td:nth-child(9) { width: 90px; }   /* Estado */
+.table-cites th:nth-child(10), .table-cites td:nth-child(10) { width: 150px; } /* Acciones */
+
+/* Truncar textos largos */
+.table-cites td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Referencia puede tener más de una línea */
+.table-cites td:nth-child(5) {
+    white-space: normal;
+    word-wrap: break-word;
+    max-height: 60px;
+}

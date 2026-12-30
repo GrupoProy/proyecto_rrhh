@@ -1,0 +1,20 @@
+# Variables de entorno y credenciales
+.env
+*.env
+config.local.php
+
+# Dependencias (si usas Composer o NPM)
+/vendor/
+/node_modules/
+
+# Archivos de sistema y temporales
+.DS_Store
+Thumbs.db
+*.log
+*.sql
+*.bak
+*.zip
+
+# Configuración del IDE
+.vscode/
+.idea/

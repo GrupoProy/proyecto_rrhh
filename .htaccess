@@ -1,0 +1,20 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Si el archivo o directorio existe, servirlo directamente
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Redirigir todo a index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Proteger archivos sensibles
+<FilesMatch "\.(sql|log|ini|htaccess|env)$">
+    Require all denied
+</FilesMatch>
+
+# Proteger carpetas (usando FilesMatch en lugar de DirectoryMatch)
+<FilesMatch "^(config|includes|modulos|api|uploads|assets)">
+    Require all denied
+</FilesMatch>
